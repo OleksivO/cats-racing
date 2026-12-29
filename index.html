@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Перегони котиків</title>
+<meta name="claude:search" content="Дитяча 3D-гра «Перегони котиків»: картинг у браузері українською. Гравець обирає котика й кумедний болід (коробка, капець, каструля), їде трьома трасами, збирає рибки, кидає клубки та огірки й змагається за кубок. Яскравий мультяшний вигляд. Kids kart racing game with cats, similar to a Mario Kart style racer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#8fd4ff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Котики">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+@font-face{font-family:"Shantell Sans";font-weight:300 800;font-display:swap;src:url(fonts/shantell-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Shantell Sans";font-weight:300 800;font-display:swap;src:url(fonts/shantell-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+02BB-02BC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);color-scheme:light;--ink:#3b1d4a;--sun:#ffcf2e;--hot:#ff5a3c;--cream:#fff6e2;--sea:#2b8fe0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#8fd4ff;color:var(--ink);font:600 16px/1.35 "Shantell Sans","Comic Sans MS",system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--sea);outline-offset:3px}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;pointer-events:none}
+.screen>*{pointer-events:auto}
+.big{background:var(--hot);color:#fff;font-weight:800;font-size:26px;padding:12px 40px;border-radius:22px;box-shadow:0 7px 0 #b8321a;min-height:60px}
+.big:active,.alt:active{transform:translateY(5px);box-shadow:0 2px 0 #b8321a}
+.alt{background:#fff;font-weight:700;font-size:18px;padding:10px 22px;border-radius:18px;box-shadow:0 6px 0 #d7c3a2;min-height:52px}
+.alt:active{box-shadow:0 1px 0 #d7c3a2}
+h1{margin:0;font-weight:800;line-height:.9;color:#fff;text-align:center;font-size:clamp(50px,15vmin,120px);letter-spacing:-.02em;text-shadow:0 3px 0 var(--ink),3px 0 0 var(--ink),-3px 0 0 var(--ink),0 -3px 0 var(--ink),3px 3px 0 var(--ink),-3px 3px 0 var(--ink),3px -3px 0 var(--ink),-3px -3px 0 var(--ink),0 9px 0 var(--ink)}
+h1 span{display:block;transform:rotate(-3deg)}h1 span+span{color:var(--sun);transform:rotate(-2deg) translateX(3%)}
+h2{margin:0;font-size:30px;font-weight:800;line-height:1.05}
+p{margin:0}
+#title{align-items:center;justify-content:space-between;padding:max(5vh,22px) 16px max(5vh,24px)}
+.row{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+#title .foot{display:grid;gap:14px;justify-items:center}
+.pill{background:var(--cream);border-radius:99px;padding:6px 16px;font-weight:700;display:inline-flex;gap:8px;align-items:center;min-height:36px}
+.pill img{width:26px;height:26px}
+/* аркуш меню */
+.sheet{background:var(--cream);border-radius:28px 28px 0 0;padding:18px 18px 20px;margin-top:auto;display:grid;gap:12px;max-height:64%;overflow-y:auto;touch-action:pan-y;width:100%;max-width:640px;align-self:center}
+#cats .top,#tracks .top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
+.round{width:52px;height:52px;border-radius:50%;background:var(--cream);box-shadow:0 5px 0 rgba(59,29,74,.35);display:grid;place-items:center;flex:none}
+.round svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.round:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(59,29,74,.35)}
+.who{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;text-align:center;gap:8px}
+.who .round{background:var(--sun)}
+.who p{font-size:15px;font-weight:500}
+.stats{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;font-size:15px}
+.stats i{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.stats b{height:12px;border-radius:6px;background:#ead9b8}.stats b.on{background:var(--sea)}
+.strip{display:flex;min-height:94px;gap:8px;overflow-x:auto;touch-action:pan-x;padding:2px 2px 6px;scrollbar-width:none}
+.strip button{flex:none;width:84px;border-radius:18px;background:#fff;padding:6px 4px;display:grid;justify-items:center;font-size:13px;font-weight:700;border:3px solid transparent}
+.strip img{width:50px;height:50px}.strip .on{border-color:var(--hot)}.strip small{display:inline-flex;align-items:center;font-size:13px}.strip small img{width:18px;height:18px}
+.strip .lock>img{filter:grayscale(1) opacity(.45)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#efdcb8;padding:6px;border-radius:20px}
+.seg button{min-height:46px;border-radius:15px;font-weight:700;font-size:15px;padding:4px}.seg .on{background:#fff}
+.maps{display:grid;gap:9px}
+.maps button{display:grid;grid-template-columns:78px 1fr auto;gap:12px;align-items:center;text-align:left;border-radius:20px;padding:8px 14px 8px 8px;color:#fff;font-weight:700;font-size:18px;line-height:1.15;min-height:70px}
+.maps canvas{width:78px;height:54px}.maps small{display:block;font-size:14px;font-weight:500;margin-top:2px}.maps em{font-style:normal;font-size:15px}
+.maps .cup{background:var(--sun);color:var(--ink);font-size:21px;font-weight:800;box-shadow:0 6px 0 #d89e10;margin-bottom:5px}.maps .cup svg{width:62px;height:54px;justify-self:center}
+/* гонка */
+#hud{padding:10px 12px}
+#hud *{pointer-events:none}#hud button{pointer-events:auto}#hud button *{pointer-events:none}
+.bar{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.place{color:#fff;font-weight:800;font-size:58px;line-height:.85;text-shadow:0 3px 0 var(--ink),3px 0 0 var(--ink),-3px 0 0 var(--ink),0 -3px 0 var(--ink),2px 2px 0 var(--ink),-2px 2px 0 var(--ink),0 6px 0 var(--ink)}
+.place small{font-size:20px;margin-left:4px}
+.col{display:grid;gap:7px;justify-items:start}.col.r{justify-items:end}
+#mini{width:112px;height:92px}
+#toast{position:absolute;left:0;right:0;top:25%;text-align:center;color:#fff;font-weight:800;font-size:clamp(34px,9vmin,64px);line-height:1;text-shadow:0 3px 0 var(--ink),3px 0 0 var(--ink),-3px 0 0 var(--ink),0 -3px 0 var(--ink),2px 2px 0 var(--ink),-2px 2px 0 var(--ink),0 7px 0 var(--ink)}
+#toast.pop{animation:pop .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-6deg)}}
+.pad{position:absolute;bottom:max(18px,3vh);width:104px;height:104px;border-radius:50%;background:rgba(255,246,226,.82);display:grid;place-items:center;box-shadow:0 7px 0 rgba(59,29,74,.35)}
+.pad svg{width:54px;height:54px;fill:var(--ink)}.pad.on{background:var(--sun);transform:translateY(5px);box-shadow:0 2px 0 rgba(59,29,74,.35)}
+#left{left:16px}#right{right:16px}
+#item{position:absolute;bottom:max(18px,3vh);left:50%;margin-left:-52px;width:104px;height:104px;border-radius:30px;background:rgba(255,246,226,.6);border:5px dashed rgba(59,29,74,.35);display:grid;place-items:center;touch-action:none}
+#item img{width:76px;height:76px}#item.full{background:var(--cream);border:5px solid var(--hot);animation:beat .8s infinite alternate}
+@keyframes beat{to{transform:scale(1.09)}}
+#item span{position:absolute;bottom:-3px;transform:translateY(100%);font-size:13px;font-weight:700;color:#fff;background:var(--ink);border-radius:9px;padding:1px 8px;display:none}
+.keys .pad{display:none}.keys #item{left:auto;right:18px;margin:0;bottom:44px}.keys #item span{display:block}
+.over{position:fixed;inset:0;display:grid;place-items:center;padding:14px;background:rgba(59,29,74,.45)}
+.card{background:var(--cream);border-radius:30px;padding:22px 20px;width:100%;max-width:460px;max-height:100%;overflow-y:auto;touch-action:pan-y;display:grid;gap:14px;text-align:center}
+.list{display:grid;gap:5px;text-align:left}
+.list div{display:grid;grid-template-columns:28px 44px 1fr auto;align-items:center;gap:8px;background:#fff;border-radius:15px;padding:3px 14px 3px 10px;font-weight:700}.list img{width:44px;height:40px;object-fit:contain}.list .me{background:var(--sun)}
+.help{display:grid;gap:9px;text-align:left}.help div{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;font-weight:500;font-size:15px;line-height:1.3}.help img{width:52px;height:52px}.help b{font-weight:800}
+#boot{position:fixed;inset:0;display:grid;place-content:center;gap:18px;text-align:center;background:#8fd4ff;font-size:19px;padding:20px}
+#fade{position:fixed;inset:0;background:var(--sun);pointer-events:none;clip-path:circle(0% at 50% 50%);transition:clip-path .38s ease-in-out}#fade.on{clip-path:circle(120% at 50% 50%)}
+@media(orientation:landscape) and (min-width:640px){
+ #cats .sheet,#tracks .sheet{position:absolute;right:0;top:0;bottom:0;margin:0;max-height:none;width:47%;max-width:480px;border-radius:30px 0 0 30px;align-content:center}
+ #cats .top,#tracks .top{width:52%}
+ .card{max-width:560px}
+ #cats .sheet,#tracks .sheet{align-self:stretch}
+ #title{width:52%;justify-content:center;gap:6vh}
+ #title h1{font-size:min(8.6vw,24vh)}
+ body:not(.keys) #item{left:auto;right:136px;margin:0}
+}
+@media(max-height:480px){.strip{min-height:80px}#title{padding-block:12px}.big{font-size:21px;min-height:50px;padding:8px 30px}h2{font-size:24px}.sheet{gap:7px;padding-block:8px}#cats .sheet,#tracks .sheet{align-content:start}.pad,#item{width:88px;height:88px}#item{margin-left:-44px}#item img{width:62px;height:62px}.place{font-size:44px}.strip img{width:36px;height:36px}.maps button{min-height:56px;padding-block:3px}.card{padding:12px 16px;gap:9px}.list{grid-template-columns:1fr 1fr}.list img{height:32px}#mini{width:90px;height:74px}}
+@media(prefers-reduced-motion:reduce){#toast.pop,#item.full{animation:none}#fade{transition:none}}
+.party .bar,.party .pad,.party #item{display:none}.party #toast{top:12%}
+/* вирізи й заокруглення екрана */
+#title{padding-top:calc(max(4vh,14px) + var(--t));padding-bottom:calc(max(4vh,16px) + var(--b));padding-left:calc(16px + var(--l))}
+#cats .top,#tracks .top{padding:calc(12px + var(--t)) 14px 12px calc(14px + var(--l))}
+.sheet{padding-bottom:calc(16px + var(--b));padding-right:calc(18px + var(--r))}
+#hud{padding:calc(10px + var(--t)) calc(12px + var(--r)) 0 calc(12px + var(--l))}
+.pad,#item{bottom:calc(max(16px,2.500vh) + var(--b))}#left{left:calc(16px + var(--l))}#right{right:calc(16px + var(--r))}
+.over{padding:calc(14px + var(--t)) calc(14px + var(--r)) calc(14px + var(--b)) calc(14px + var(--l))}
+@media(orientation:landscape) and (min-width:640px){body:not(.keys) #item{right:calc(136px + var(--r))}}
+.steps{margin:0;padding:0 0 0 26px;text-align:left;display:grid;gap:10px;font-weight:500}.steps svg{width:22px;height:22px;vertical-align:-5px;fill:none;stroke:var(--sea);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Ігрове поле"></canvas>
+
+<section class="screen" id="title" hidden>
+  <h1><span>Перегони</span><span>котиків</span></h1>
+  <div class="foot">
+    <button class="big" id="bPlay">Грати</button>
+    <div class="row"><button class="alt" id="bHelp">Як грати</button><button class="alt" id="bSound">Звук: є</button><button class="alt" id="bInstall" hidden>Встановити гру</button></div>
+  </div>
+</section>
+
+<section class="screen" id="cats" hidden>
+  <div class="top"><button class="round" id="cBack" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><span class="pill"><img alt="" data-ico="fish"><span id="wallet">0</span></span></div>
+  <div class="sheet">
+    <div class="who"><button class="round" id="cPrev" aria-label="Попередній котик"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><div><h2 id="cName"></h2><p id="cLine"></p></div><button class="round" id="cNext" aria-label="Наступний котик"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
+    <div class="stats" id="cStats"></div>
+    <div class="strip" id="hats"></div>
+    <button class="big" id="bCat">Беру цього</button>
+  </div>
+</section>
+
+<section class="screen" id="tracks" hidden>
+  <div class="top"><button class="round" id="tBack" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button></div>
+  <div class="sheet">
+    <h2>Куди їдемо?</h2>
+    <div class="seg" id="diffs"></div>
+    <p id="dNote" style="font-size:15px;font-weight:500"></p>
+    <div class="maps" id="maps"></div>
+  </div>
+</section>
+
+<section class="screen" id="hud" hidden>
+  <div class="bar">
+    <div class="col"><div class="place"><span id="hPlace">1</span><small>місце</small></div><span class="pill" id="hLap"></span><span class="pill"><img alt="" data-ico="fish"><span id="hFish">0</span></span></div>
+    <div class="col r"><button class="round" id="bPause" aria-label="Пауза"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><canvas id="mini" width="224" height="184"></canvas></div>
+  </div>
+  <div id="toast"></div>
+  <div class="pad" id="left"><svg viewBox="0 0 24 24"><path d="M16.500 4.200v15.600a1.500 1.500 0 0 1-2.400 1.200L4.300 13.200a1.500 1.500 0 0 1 0-2.400L14.100 3a1.500 1.500 0 0 1 2.400 1.200z"/></svg></div>
+  <div class="pad" id="right"><svg viewBox="0 0 24 24"><path d="M7.500 4.200v15.600A1.500 1.500 0 0 0 9.900 21l9.800-7.800a1.500 1.500 0 0 0 0-2.400L9.900 3a1.500 1.500 0 0 0-2.400 1.200z"/></svg></div>
+  <button id="item" aria-label="Бонус"><img alt="" id="hItem" hidden><span>Пробіл</span></button>
+</section>
+
+<div class="over" id="pause" hidden><div class="card"><h2>Котики відпочивають</h2><button class="big" id="pGo">Далі</button><div class="row"><button class="alt" id="pAgain">Спочатку</button><button class="alt" id="pSound">Звук: є</button><button class="alt" id="pExit">У меню</button></div></div></div>
+<div class="over" id="results" hidden><div class="card"><h2 id="rTitle"></h2><p id="rLine"></p><div class="list" id="rList"></div><button class="big" id="rNext"></button><div class="row"><button class="alt" id="rAgain">Ще раз</button><button class="alt" id="rMenu">У меню</button></div></div></div>
+<div class="over" id="help" hidden><div class="card"><h2>Як грати</h2><p>Котик газує сам. Тримай ліву або праву кнопку, щоб повертати (на комп’ютері: стрілки, пробіл для бонусу). Довгий поворот дає іскри, а після іскор буде ривок!</p><div class="help" id="helpList"></div><button class="big" id="hOk">Зрозуміло</button></div></div>
+<div class="over" id="install" hidden><div class="card"><h2>Гра на екрані телефона</h2>
+  <ol class="steps"><li>Відкрий цю сторінку в Safari.</li><li>Натисни «Поширити» <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>. Якщо кнопки не видно, вона схована під трьома крапками.</li><li>Прогорни список і вибери «На початковий екран».</li><li>Натисни «Додати». З’явиться іконка з котиком.</li></ol>
+  <p>Один раз відкрий гру з нової іконки з інтернетом, і далі вона працюватиме без нього.</p><button class="big" id="iOk">Зрозуміло</button></div></div>
+<div id="fade"></div>
+<div id="boot"><h1><span>Перегони</span><span>котиків</span></h1><p id="bootMsg">Котики взувають колеса…</p></div>
+
+<script src="lib/three.min.js"></script>
+<script>window.THREE||(document.getElementById('bootMsg').textContent='Не вдалося завантажити 3D-рушій. Перевір, чи є поруч файл lib/three.min.js.')</script>
+<script src="js/art.js"></script>
+<script src="js/world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/install.js"></script>
+</body>
+</html>
