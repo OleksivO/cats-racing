@@ -54,7 +54,7 @@ class Model {
 
 const CATS = [
   { id: 'rudyk', name: 'Рудик', ride: 'Картонна коробка', line: 'Якщо влазить лапа, то влізе й увесь кіт.', fur: 0xff9a3c, belly: 0xffe9c9, dark: 0xd9641a, eye: 0x6fd14b, tabby: 1, car: 'box', stats: [3, 4, 3], pitch: 1 },
-  { id: 'snizhka', name: 'Сніжка', ride: 'Рожевий капець', line: 'Найм’якший болід на світі.', fur: 0xfffaf2, belly: 0xffffff, dark: 0xffd9e2, eye: 0x4bb8ff, car: 'slipper', stats: [2, 5, 3], pitch: 1.3 },
+  { id: 'snizhka', name: 'Веронічка', ride: 'Рожевий капець', line: 'Найм’якший болід на світі.', fur: 0xfffaf2, belly: 0xffffff, dark: 0xffd9e2, eye: 0x4bb8ff, car: 'slipper', stats: [2, 5, 3], pitch: 1.3 },
   { id: 'vuhlyk', name: 'Вуглик', ride: 'Бабусина каструля', line: 'Їде тихо, гримить голосно.', fur: 0x3d3650, belly: 0x5a5072, dark: 0x2a2438, eye: 0xffd83d, car: 'pot', stats: [5, 2, 3], pitch: .8 },
   { id: 'pliamka', name: 'Плямка', ride: 'Чайна чашка', line: 'Не розхлюпає ні краплі.', fur: 0xfff6e8, belly: 0xffffff, dark: 0x4a3440, patch: 0xf08a35, eye: 0x58c98d, calico: 1, car: 'cup', stats: [2, 3, 5], pitch: 1.15 },
   { id: 'borys', name: 'Борис', ride: 'Половинка кавуна', line: 'Снідає на ходу, буквально.', fur: 0x9aa6bd, belly: 0xe9eef7, dark: 0x66728c, eye: 0xffa62b, tabby: 1, car: 'melon', stats: [4, 2, 4], pitch: .7 },
